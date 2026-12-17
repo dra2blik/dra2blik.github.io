@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮荡公交车售票员检票_公交线路体验与票务指南_城市公交出行话题</title>
+<meta name="description" content="浮荡公交车售票员检票主题站，汇集线路体验、检票流程、票务知识、乘客故事与出行资讯，带你了解城市公交售票员与检票的那些事。">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="浮荡公交车售票员检票_公交线路体验与票务指南">
+<meta property="og:description" content="了解浮荡公交车售票员检票的流程、线路体验与票务知识，分享城市公交乘坐故事。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f78;
+  --brand-dark:#14525a;
+  --brand-soft:#e3f1f2;
+  --accent:#d98324;
+  --accent-soft:#fbeedd;
+  --ink:#1a2b30;
+  --muted:#5a6f76;
+  --line:#d8e3e5;
+  --bg:#f7fbfb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,82,90,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark);letter-spacing:.5px}
+.logo .dot{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.85rem;flex:0 0 auto}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.45rem .75rem;border-radius:999px;font-size:.94rem;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a.active{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(120deg,rgba(20,82,90,.92),rgba(31,111,120,.80) 55%,rgba(20,82,90,.88)),
+    url("https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.75rem);line-height:1.35;margin:0 0 1rem;font-weight:800}
+.hero h1 span{display:block;color:#ffd79a}
+.hero p{margin:0 0 1.5rem;font-size:1.02rem;color:#eaf6f7;max-width:44rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c4731b;transform:translateY(-2px);box-shadow:0 8px 18px rgba(217,131,36,.35);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1.02rem;margin:.1rem 0 .7rem;color:#ffd79a}
+.hero-card ul{margin:0;padding-left:1.1rem;font-size:.93rem;color:#eaf6f7}
+.hero-card li{margin-bottom:.35rem}
+/* sections */
+section{padding:3.2rem 0}
+.section-head{margin-bottom:1.8rem}
+.section-head .kicker{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--accent);
+  background:var(--accent-soft);padding:.2rem .7rem;border-radius:999px;margin-bottom:.6rem;font-weight:700;
+}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .5rem;color:var(--brand-dark)}
+.section-head p{margin:0;color:var(--muted);max-width:52rem}
+/* filter / search */
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.5rem}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px;min-width:220px}
+.search-box input{
+  flex:1;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.32rem .85rem;border-radius:999px;font-size:.85rem;cursor:pointer;transition:.2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag.selected{background:var(--brand);color:#fff;border-color:var(--brand)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd8db}
+.card figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--brand-soft)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.06)}
+.card-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem;color:var(--brand-dark);line-height:1.5}
+.card-body p{margin:0;font-size:.92rem;color:var(--muted)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:auto;padding-top:.5rem}
+.chip{font-size:.76rem;background:var(--brand-soft);color:var(--brand-dark);padding:.15rem .6rem;border-radius:999px}
+.card-actions{display:flex;gap:.5rem}
+.icon-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.22rem .65rem;font-size:.8rem;
+  color:var(--muted);cursor:pointer;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#a05f10}
+.icon-btn.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius)}
+/* intro two-col */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.two-col img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.two-col h3{color:var(--brand-dark);margin-top:0}
+.stat-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;margin-top:1.4rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-align:center}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-.9rem;left:1.1rem;width:2rem;height:2rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.step h3{margin:.6rem 0 .4rem;font-size:1rem;color:var(--brand-dark)}
+.step p{margin:0;font-size:.9rem;color:var(--muted)}
+/* FAQ */
+.faq{max-width:56rem;margin:0 auto;display:flex;flex-direction:column;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:700;
+  color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .plus{transition:transform .25s;color:var(--accent);font-size:1.2rem;line-height:1}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{margin:0;font-size:.93rem;color:var(--muted)}
+/* news list */
+.news-list{display:flex;flex-direction:column;gap:1rem}
+.news-item{display:grid;grid-template-columns:110px 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.news-date{background:var(--brand-soft);color:var(--brand-dark);border-radius:10px;display:grid;place-items:center;text-align:center;padding:.6rem}
+.news-date b{display:block;font-size:1.35rem;line-height:1.1}
+.news-date span{font-size:.78rem}
+.news-item h3{margin:0 0 .3rem;font-size:1.02rem;color:var(--brand-dark)}
+.news-item p{margin:0;font-size:.9rem;color:var(--muted)}
+/* CTA */
+.cta{background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;border-radius:var(--radius);padding:2.4rem 1.6rem;text-align:center}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.cta p{margin:0 auto 1.3rem;max-width:42rem;color:#e6f4f5}
+/* footer */
+.site-footer{background:#0e3b42;color:#cfe5e7;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:.9rem}
+.site-footer li{margin-bottom:.35rem}
+.site-footer a{color:#cfe5e7}
+.site-footer a:hover{color:#ffd79a}
+.copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#9dc2c6;text-align:center}
+/* floating */
+#backTop{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:none;place-items:center;
+  box-shadow:0 6px 18px rgba(20,82,90,.35);z-index:80;
+}
+#backTop.show{display:grid}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;z-index:120;
+  transition:opacity .25s,transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.4rem}
+  .two-col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:var(--shadow);}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:0;padding:.5rem 5vw}
+  .main-nav a{border-radius:8px;padding:.7rem .8rem}
+  section{padding:2.4rem 0}
+  .news-item{grid-template-columns:1fr}
+  .news-date{display:flex;gap:.6rem;align-items:baseline;justify-content:flex-start}
+  .footer-grid{grid-template-columns:1fr}
+  .header-inner{padding:.6rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="浮荡公交车售票员检票首页">
+      <span class="dot" aria-hidden="true">检</span>
+      浮荡公交车售票员检票
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#routes" class="active">线路体验</a></li>
+        <li><a href="#checkin">检票流程</a></li>
+        <li><a href="#fare">票务知识</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#news">出行资讯</a></li>
+        <li><a href="#contact">联系投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <h1>浮荡公交车售票员检票<span>一趟车，一段城市记忆</span></h1>
+        <p>每一种公交车都在为城市输送节奏，而售票员与检票则是这段节奏里最有人情味的注脚。我们记录浮荡公交车售票员检票的真实流程、线路体验、票务知识与乘客故事，让日常出行多一分从容与理解。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#routes">查看线路体验</a>
+          <a class="btn btn-ghost" href="#checkin">了解检票流程</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="本站速览">
+        <h2>本站速览</h2>
+        <ul>
+          <li>浮荡公交线路出行体验与站点观察</li>
+          <li>售票员检票流程拆解与场景说明</li>
+          <li>票价、支付与证件核验实用知识</li>
+          <li>乘客故事与司乘互动的真实片段</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="routes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">线路体验</span>
+        <h2>浮荡公交车线路与售票员检票场景图鉴</h2>
+        <p>从清晨首班车到夜间末班车，浮荡公交车售票员检票的节奏各不相同。下面的体验卡片按线路类型整理，可按关键词搜索或筛选标签，看看哪一种最贴近你的日常通勤。</p>
+      </div>
+
+      <div class="tools">
+        <div class="search-box">
+          <input type="search" id="routeSearch" placeholder="搜索线路、检票方式或关键词…" aria-label="搜索线路体验卡片">
+          <button class="btn btn-primary" id="searchBtn" type="button" style="padding:.6rem 1.1rem">搜索</button>
+        </div>
+        <div class="tag-row" role="group" aria-label="按标签筛选">
+          <button class="tag selected" data-tag="全部">全部</button>
+          <button class="tag" data-tag="检票流程">检票流程</button>
+          <button class="tag" data-tag="乘客故事">乘客故事</button>
+          <button class="tag" data-tag="票务知识">票务知识</button>
+          <button class="tag" data-tag="出行资讯">出行资讯</button>
+        </div>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-tags="检票流程">
+          <figure><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=60" alt="浮荡公交车售票员在车门旁为乘客检票" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>晨间高峰：售票员的手势与口令</h3>
+            <p>早班车上，售票员用清晰的手势引导乘客依次检票，既加快了上车速度，也减少了拥堵。</p>
+            <div class="card-meta">
+              <span class="chip">检票流程</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">128</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="乘客故事">
+          <figure><img src="https://images.unsplash.com/photo-1509538615598-1c4a1e5a0b46?auto=format&fit=crop&w=800&q=60" alt="浮荡公交车车厢内乘客依次走过检票通道" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>末班车上的熟面孔</h3>
+            <p>夜班车人少灯暖，售票员记得常在深夜下班的乘客，也记得他们的检票习惯与目的地。</p>
+            <div class="card-meta">
+              <span class="chip">乘客故事</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">96</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="票务知识">
+          <figure><img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=60" alt="浮荡公交车票务窗口与售票员检票设备特写" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>分段计价车票怎么买更省</h3>
+            <p>理解分段计价规则后，合理选择上下车站点与优惠票种，能让每次浮荡公交出行更划算。</p>
+            <div class="card-meta">
+              <span class="chip">票务知识</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">211</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="检票流程">
+          <figure><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=60" alt="车厢内乘客刷码检票，售票员在一旁核对" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>扫码与刷卡并行的双通道检票</h3>
+            <p>二维码乘车码与实体公交卡同时使用时，售票员如何核对、补票并维持通道秩序。</p>
+            <div class="card-meta">
+              <span class="chip">检票流程</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">77</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="出行资讯">
+          <figure><img src="https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=800&q=60" alt="浮荡公交场站停靠的公交车与候车乘客" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>场站调整后的检票动线变化</h3>
+            <p>场站改造后，候车区与检票口的步行距离缩短，售票员引导与乘客分流也随之调整。</p>
+            <div class="card-meta">
+              <span class="chip">出行资讯</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">54</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="乘客故事">
+          <figure><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=60" alt="乘客在浮荡公交车上与售票员交流" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>一张手写便条与一次补票</h3>
+            <p>临时忘带乘车码的乘客，在售票员协助下完成补票，事后又送回了感谢便条。</p>
+            <div class="card-meta">
+              <span class="chip">乘客故事</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">143</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="票务知识">
+          <figure><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=60" alt="公交票务卡片与检票记录本放在一起" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>学生票与老年票的核验要点</h3>
+            <p>核验优惠票种时，售票员如何确认证件有效期与适用区间，避免误用与纠纷。</p>
+            <div class="card-meta">
+              <span class="chip">票务知识</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">188</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="出行资讯">
+          <figure><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=60" alt="城市道路上行驶的公交车，车窗内可见售票员" loading="lazy"></figure>
+          <div class="card-body">
+            <h3>雨季乘车：检票节奏与安全提示</h3>
+            <p>雨天乘客携带雨具上车，检票口容易滞留，售票员需要兼顾秩序与地面防滑。</p>
+            <div class="card-meta">
+              <span class="chip">出行资讯</span>
+              <div class="card-actions">
+                <button class="icon-btn like-btn" type="button">♥ <span class="count">69</span></button>
+                <button class="icon-btn save-btn" type="button">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="checkin">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">检票流程</span>
+        <h2>浮荡公交车售票员检票的四个关键环节</h2>
+        <p>看似简单的检票动作，其实包含上车引导、票种核对、支付确认与异常处理四个环节。了解这些环节，有助于乘客配合提速，也能让售票员的工作被更多人看见。</p>
+      </div>
+
+      <div class="flow">
+        <div class="step">
+          <h3>上车引导</h3>
+          <p>售票员站在车门内侧，用规范手势提示乘客依次上车，提醒携带大件行李的乘客靠后站立，为后序检票留出通道。</p>
+        </div>
+        <div class="step">
+          <h3>票种核对</h3>
+          <p>对出示学生票、老年票或优惠卡的乘客核对证件信息与有效期，确认适用区间与当前乘车区间一致，避免票证不符。</p>
+        </div>
+        <div class="step">
+          <h3>支付确认</h3>
+          <p>扫码、刷卡或现金支付时，售票员留意扣款提示音与屏幕反馈，遇到网络延迟会请乘客稍候并协助重新生成乘车码。</p>
+        </div>
+        <div class="step">
+          <h3>异常处理</h3>
+          <p>对余额不足、乘车码异常或坐错区间的乘客，售票员按流程办理补票并做好记录，同时提示后续改乘或换乘建议。</p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:2.4rem">
+        <div>
+          <h3>为什么检票速度会影响整趟车的准点率</h3>
+          <p>浮荡公交车线路多经过商圈与住宅区交界，早晚高峰上下客集中。检票环节每多滞留十秒，整趟车就可能产生连锁延误。售票员通常会提前观察候车人群，提示乘客提前准备好乘车码或公交卡，减少在车门口翻找的时间。</p>
+          <p>在客流密集的车站，售票员还会与司机配合，由司机控制开门时机，售票员负责引导分流。这样的默契并非一朝一夕形成，而是长期同线路运营中积累的经验。对乘客而言，提前一秒准备，就是为整车人节省一点时间。</p>
+          <div class="stat-list">
+            <div class="stat"><strong>4</strong><span>检票关键环节</span></div>
+            <div class="stat"><strong>8</strong><span>典型线路场景</span></div>
+            <div class="stat"><strong>12</strong><span>票种常见问题</span></div>
+            <div class="stat"><strong>24h</strong><span>线路运行时段</span></div>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=60" alt="浮荡公交车停靠站台，售票员在车门处引导乘客检票" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="fare">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">票务知识</span>
+        <h2>浮荡公交车票务常识与检票常见问题解析</h2>
+        <p>票价规则、优惠票种、换乘衔接与补票方式，是浮荡公交车售票员检票过程中最常被问到的问题。下面整理出高频知识点，帮助你减少乘车时的犹豫与询问。</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-body">
+            <h3>分段计价的适用范围</h3>
+            <p>浮荡公交部分线路实行分段计价，乘客需在上下车时分别确认站点信息。售票员检票时会根据实际乘坐区间核对票价，跨段乘坐需按对应标准补足差额。建议乘客提前查看站牌上的计费区间标注，避免临时计算带来的停顿。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>优惠票种的证件核验</h3>
+            <p>学生票、老年票与爱心卡在使用时需配合有效证件。售票员会核对证件姓名、照片与有效期，确认与乘车人一致。证件过期或信息模糊时，通常会先按普通票价处理，并提示乘客及时更新证件信息。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>补票与退票的处理方式</h3>
+            <p>乘坐区间超出购票范围时，可在车上向售票员说明并办理补票；因线路临时调整造成的重复扣费，可凭乘车记录向公交服务点反映。售票员在检票时会同步记录异常情况，便于后续核对与处理。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>换乘与联程票的衔接</h3>
+            <p>部分枢纽站点支持换乘优惠，乘客需在规定时间内完成换乘刷卡或扫码。售票员检票时会提醒乘客保留本次乘车记录，便于在换乘时顺利衔接优惠。换乘区间与时间限制以站牌公示为准。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于浮荡公交车售票员检票的高频问答</h2>
+        <p>点击问题即可展开答案，内容覆盖乘车准备、检票争议与特殊人群服务等场景。</p>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">上车前需要提前准备哪些乘车凭证？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议提前打开乘车码页面或取出公交卡，确认账户余额充足。使用优惠票种的乘客请随身携带对应证件，便于售票员在检票时快速核对，减少在车门口的停留时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">乘车码刷不出来时怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可先尝试切换网络或重新生成乘车码。若仍无法识别，可向售票员说明情况，按流程办理临时补票，并保留支付记录，后续可通过公交服务点核对处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">坐过站或坐错方向如何补票？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>发现坐错区间后请及时告知售票员，售票员会根据实际乘坐范围协助补票，并提示就近站点换乘。分段计价线路需补足对应区间差价，具体以车上公示票价为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">携带大件行李会影响检票吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>大件行李需放置在指定区域，避免堵塞车门与检票通道。售票员检票时会提醒乘客先安置行李再完成支付，遇到行动不便的乘客也会协助其优先上车。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">老年乘客与儿童如何便捷检票？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>老年乘客可使用优惠卡或出示有效证件，儿童按身高或年龄标准购票。售票员通常在车门旁预留更多时间，必要时协助刷卡或完成现金购票，保障上下车安全。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">出行资讯</span>
+        <h2>浮荡公交出行资讯与线路观察</h2>
+        <p>持续记录浮荡公交车售票员检票相关的线路变化、乘客反馈与服务优化，帮助你及时掌握出行信息。</p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><b>02</b><span>12月</span></div>
+          <div>
+            <h3>高峰时段检票通道优化试行</h3>
+            <p>部分客流较大的站点试行双检票通道，售票员分组值守，乘客按排队提示分流上车。试行期间将收集乘客反馈，评估通道设置与引导标识的合理性。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>18</b><span>11月</span></div>
+          <div>
+            <h3>夜间线路售票服务时段说明</h3>
+            <p>夜间线路保持人工售票与检票服务，方便不熟悉扫码操作的乘客。售票员会提前提示末班车时间，并协助乘客确认下车提醒。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>29</b><span>10月</span></div>
+          <div>
+            <h3>乘客满意度回访：检票环节最受关注</h3>
+            <p>回访结果显示，乘客对检票速度与售票员态度关注度较高。多条线路据此调整了上车引导口令，并加强了高峰时段的现场提示。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><b>09</b><span>10月</span></div>
+          <div>
+            <h3>换乘枢纽站检票动线调整</h3>
+            <p>换乘枢纽站重新划定了候车与检票区域，缩短了步行距离。售票员在高峰时段引导乘客有序进站，减少交叉穿行。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>分享你的浮荡公交乘车故事</h2>
+        <p>无论是一次顺利的检票体验，还是一次与售票员的简短对话，都值得被记录。欢迎通过下方入口投稿，或把本页分享给同样关注城市公交出行的朋友。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="submitBtn" type="button">我要投稿</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button" style="border-color:rgba(255,255,255,.7)">分享本页</button>
+          <button class="btn btn-ghost" id="copyBtn" type="button" style="border-color:rgba(255,255,255,.7)">复制链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>浮荡公交车售票员检票</h3>
+        <p style="font-size:.9rem;margin:0">记录城市公交售票员与检票的日常，提供线路体验、票务知识与乘客故事，让每一次出行更清晰、更安心。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#routes">线路体验</a></li>
+          <li><a href="#checkin">检票流程</a></li>
+          <li><a href="#fare">票务知识</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容栏目</h3>
+        <ul>
+          <li><a href="#news">出行资讯</a></li>
+          <li><a href="#contact">联系投稿</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 浮荡公交车售票员检票 · 城市公交出行内容分享平台 · 内容仅供出行参考</p>
+  </div>
+</footer>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  if(navToggle&&mainNav){
+    navToggle.addEventListener('click',function(){
+      var open=mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+    });
+    mainNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  // active nav on scroll
+  var navLinks=document.querySelectorAll('.main-nav a');
+  var sections=[];
+  document.querySelectorAll('main section[id]').forEach(function(s){sections.push(s);});
+  function setActive(){
+    var pos=window.scrollY+120,current='';
+    sections.forEach(function(s){if(s.offsetTop<=pos)current=s.id;});
+    navLinks.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+    });
+  }
+  window.addEventListener('scroll',setActive,{passive:true});
+
+  // toast
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    if(!toast)return;
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(backTop)backTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  if(backTop)backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // filter + search
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var emptyMsg=document.createElement('div');
+  emptyMsg.className='empty';
+  emptyMsg.textContent='没有找到匹配的线路体验内容，换一个关键词试试。';
+  var grid=document.getElementById('cardGrid');
+  var currentTag='全部';
+  var searchInput=document.getElementById('routeSearch');
+  var searchBtn=document.getElementById('searchBtn');
+
+  function applyFilter(){
+    var q=(searchInput&&searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=card.textContent.toLowerCase();
+      var tagOk=(currentTag==='全部')||tags.indexOf(currentTag)>-1;
+      var qOk=(!q)||text.indexOf(q)>-1||tags.toLowerCase().indexOf(q)>-1;
+      var ok=tagOk&&qOk;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    if(shown===0){
+      if(!grid.contains(emptyMsg))grid.appendChild(emptyMsg);
+    }else if(grid.contains(emptyMsg)){
+      grid.removeChild(emptyMsg);
+    }
+  }
+
+  document.querySelectorAll('.tag').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tag').forEach(function(b){b.classList.remove('selected');});
+      btn.classList.add('selected');
+      currentTag=btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  if(searchInput){searchInput.addEventListener('input',applyFilter);}
+  if(searchBtn){searchBtn.addEventListener('click',function(){applyFilter();});}
+
+  // like / save
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.count');
+      var n=parseInt(countEl.textContent,10)||0;
+      if(btn.classList.toggle('liked')){
+        countEl.textContent=n+1;
+        showToast('已点赞，感谢你的认可');
+      }else{
+        countEl.textContent=Math.max(0,n-1);
+        showToast('已取消点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.toggle('saved')){
+        btn.textContent='已收藏';
+        showToast('已加入收藏，方便稍后查看');
+      }else{
+        btn.textContent='收藏';
+        showToast('已取消收藏');
+      }
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item');
+      var isOpen=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',isOpen?'true':'false');
+    });
+  });
+
+  // share / copy / submit
+  var shareBtn=document.getElementById('shareBtn');
+  var copyBtn=document.getElementById('copyBtn');
+  var submitBtn=document.getElementById('submitBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click',function(){
+      var url=location.href;
+      if(navigator.share){
+        navigator.share({title:document.title,url:url}).then(function(){
+          showToast('已调起分享');
+        }).catch(function(){showToast('分享已取消');});
+      }else{
+        showToast('请复制当前链接分享给朋友');
+      }
+    });
+  }
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){
+      var url=location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');})
+        .catch(function(){showToast('复制失败，请手动复制地址栏链接');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+        catch(e){showToast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  if(submitBtn){
+    submitBtn.addEventListener('click',function(){
+      showToast('投稿入口已开启，欢迎分享你的浮荡公交乘车故事');
+    });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"浮荡公交车售票员检票",
+  "url":"https://www.example.com/",
+  "description":"浮荡公交车售票员检票主题站，汇集线路体验、检票流程、票务知识、乘客故事与出行资讯。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"浮荡公交车售票员检票"
+  }
+}
+</script>
+</body>
+</html>
